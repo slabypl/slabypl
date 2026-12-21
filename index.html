@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>slabypl — historia opowiedziana w minutę | I wojna światowa i nie tylko</title>
+  <meta name="description" content="slabypl to kanał historyczny o I wojnie światowej i innych wydarzeniach z dziejów. Archiwalne zdjęcia i nagrania z domeny publicznej, krótkie filmy na YouTube Shorts i TikToku.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0e0b;
+      --bg-2: #14120e;
+      --panel: #1a1813;
+      --panel-2: #211e17;
+      --line: rgba(255, 255, 255, .09);
+      --text: #f2ecdb;
+      --muted: #a69c86;
+      --accent: #d9ff00;
+      --gold: #c9a24a;
+      --radius: 16px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 14, 11, .82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 24px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 1.08rem; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); }
+    .brand span b { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: .92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: .93rem;
+      border: 1px solid transparent; transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #14130d; }
+    .btn-primary:hover { background: #e6ff3d; }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255, 255, 255, .03); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .nav .btn { padding: 9px 16px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .85; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(15,14,11,.72) 0%, rgba(15,14,11,.9) 70%, var(--bg) 100%),
+        url("img/hero_bg.jpg") center 35% / cover no-repeat;
+      filter: sepia(.35) contrast(1.05);
+      opacity: .55;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(600px 420px at 85% 20%, rgba(217, 255, 0, .12), transparent 65%),
+        radial-gradient(700px 480px at 5% 80%, rgba(201, 162, 74, .12), transparent 65%);
+      pointer-events: none;
+    }
+    .hero .wrap {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center;
+      padding: 84px 24px 76px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600;
+      color: var(--accent); margin: 0 0 20px;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif; font-weight: 800;
+      font-size: clamp(2.6rem, 5.6vw, 4.5rem); line-height: 1.04; margin: 0 0 22px; letter-spacing: -.01em;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 1.08rem; color: #d3cab6; max-width: 560px; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .stats { display: flex; gap: 36px; border-top: 1px solid var(--line); padding-top: 26px; max-width: 560px; }
+    .stats div strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 2rem; line-height: 1.1; color: var(--text); }
+    .stats div span { font-size: .82rem; color: var(--muted); }
+    .hero-visual { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 500px; }
+    .phone {
+      width: clamp(120px, 15.5vw, 208px); aspect-ratio: 9 / 16; flex: 0 0 auto;
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16);
+      background: var(--panel);
+      box-shadow: 0 34px 60px -22px rgba(0, 0, 0, .85);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; }
+    .phone:nth-child(1) { transform: rotate(-7deg) translateY(16px); opacity: .82; }
+    .phone:nth-child(2) { transform: translateY(-14px) scale(1.08); z-index: 2; }
+    .phone:nth-child(3) { transform: rotate(7deg) translateY(16px); opacity: .82; }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    .section-head { max-width: 760px; margin-bottom: 38px; }
+    .section-head h2 {
+      font-family: "Playfair Display", Georgia, serif; font-weight: 700;
+      font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0 0 14px;
+    }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+    .alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    /* Cards */
+    .grid { display: grid; gap: 22px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .grid-4.tt-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card {
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .thumb {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--line); background: var(--panel); aspect-ratio: 9 / 16;
+      box-shadow: 0 16px 34px -22px rgba(0, 0, 0, .9);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease, filter .35s ease; }
+    .card:hover .thumb img { transform: scale(1.045); }
+    .card:hover .thumb { border-color: rgba(217, 255, 0, .55); }
+    .card.tt .thumb { aspect-ratio: 3 / 4; }
+    .tag {
+      position: absolute; top: 10px; right: 10px;
+      font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+      padding: 5px 9px; border-radius: 999px;
+      background: rgba(15, 14, 11, .78); color: var(--text); border: 1px solid rgba(255, 255, 255, .16);
+      backdrop-filter: blur(6px);
+    }
+    .card.tt .tag { color: var(--accent); }
+    .meta h3 { font-size: .92rem; line-height: 1.38; font-weight: 600; margin: 0; }
+    .meta .desc { font-size: .8rem; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+    .grid-5 .meta h3 { font-size: .84rem; }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 30px; }
+    .chip {
+      font-family: inherit; font-size: .82rem; font-weight: 500; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px;
+      color: var(--muted); background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
+      transition: all .16s ease;
+    }
+    .chip span { opacity: .55; font-size: .74rem; margin-left: 4px; }
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, .25); }
+    .chip.active { background: var(--accent); color: #14130d; border-color: var(--accent); font-weight: 600; }
+    .chip.active span { opacity: .7; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: start; }
+    .about-grid p { color: #d3cab6; margin: 0 0 16px; }
+    .about-grid p.note { font-size: .86rem; color: var(--muted); border-left: 2px solid var(--gold); padding-left: 14px; }
+    .facts { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .facts h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; margin: 0 0 16px; }
+    .facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: .9rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+    .facts a:hover { color: var(--accent); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted); font-size: .88rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .foot-links a:hover { color: var(--accent); }
+
+    @media (max-width: 1000px) {
+      .nav-links { display: none; }
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 60px; gap: 34px; }
+      .hero-visual { min-height: 0; }
+      .grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-4, .grid-4.tt-grid, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .stats { gap: 22px; }
+      .stats div strong { font-size: 1.55rem; }
+      .phone:nth-child(1), .phone:nth-child(3) { width: 108px; }
+      .phone:nth-child(2) { width: 132px; }
+      section { padding: 56px 0; }
+      .nav .btn { padding: 8px 13px; font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="Logo slabypl">
+        <span>slaby<b>pl</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Menu">
+        <a href="#ww1">I wojna światowa</a>
+        <a href="#tiktok">TikTok</a>
+        <a href="#inne">Inne tematy</a>
+        <a href="#o-kanale">O kanale</a>
+      </nav>
+      <a class="btn btn-primary" href="https://www.youtube.com/@plslabypl" target="_blank" rel="noopener">YouTube @plslabypl</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Kanał historyczny • Archiwalne zdjęcia • Domena publiczna</p>
+          <h1>Historia opowiedziana <em>w minutę.</em></h1>
+          <p class="lead">slabypl to kanał o historii — przede wszystkim o I wojnie światowej. Pokazujemy archiwalne zdjęcia i nagrania z domeny publicznej i opowiadamy o Legionach Polskich, froncie wschodnim, okopach, artylerii oraz codziennym życiu żołnierzy z lat 1914–1918.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.youtube.com/@plslabypl" target="_blank" rel="noopener">▶ YouTube — @plslabypl</a>
+            <a class="btn btn-ghost" href="https://www.tiktok.com/@slabypl" target="_blank" rel="noopener">TikTok — @slabypl</a>
+          </div>
+          <div class="stats">
+            <div><strong>84</strong><span>filmów na YouTube</span></div>
+            <div><strong>16</strong><span>odcinków o Wielkiej Wojnie</span></div>
+            <div><strong>12</strong><span>filmów na TikToku</span></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+      <div class="phone"><img src="thumbs/yt_sHZint_BPlA.jpg" alt="Rok 1914 — wojna wchodzi do Polski" width="1080" height="1920"></div>
+      <div class="phone"><img src="thumbs/yt_YJpmt1YcO9A.jpg" alt="Legiony Polskie 1914 — Pierwsza Kompania Kadrowa" width="1080" height="1920"></div>
+      <div class="phone"><img src="thumbs/yt_5UsQQElsMxQ.jpg" alt="Armia Hallera — droga do niepodległości 1918" width="1080" height="1920"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="ww1">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Temat główny</p>
+          <h2>I wojna światowa 1914–1918</h2>
+          <p>Legiony Polskie, front wschodni, okopy na Wołyniu i nad Dniestrem, artyleria, jeńcy, cmentarze i upadek imperiów. 16 krótkich odcinków złożonych z 228 archiwalnych fotografii z lat 1914–1919.</p>
+        </div>
+        <div class="grid grid-4">
+    <a class="card v" href="https://www.youtube.com/shorts/YJpmt1YcO9A" target="_blank" rel="noopener" data-cat="Inne" aria-label="3 sierpnia 1914: Piłsudski tworzy Pierwszą Kompanię Kadrową 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_YJpmt1YcO9A.jpg" alt="3 sierpnia 1914: Piłsudski tworzy Pierwszą Kompanię Kadrową 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>3 sierpnia 1914: Piłsudski tworzy Pierwszą Kompanię Kadrową 🇵🇱</h3>
+      <p class="desc">Pierwsza Kompania Kadrowa wyszła z Krakowa i 12 sierpnia 1914 weszła do Kielc. Tak zaczęły się Legiony Polskie.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/FFZil-CqENg" target="_blank" rel="noopener" data-cat="Inne" aria-label="Legiony w polu: błoto, kuchnia polowa i marsz na Wołyń">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_FFZil-CqENg.jpg" alt="Legiony w polu: błoto, kuchnia polowa i marsz na Wołyń" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Legiony w polu: błoto, kuchnia polowa i marsz na Wołyń</h3>
+      <p class="desc">Kolumny piechoty, kuchnie polowe i transport kolejowy. Tak wyglądała codzienność Legionów Polskich w latach 1914–1915.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/5BvCuW8oN9s" target="_blank" rel="noopener" data-cat="Inne" aria-label="Kowel 1915: tak wyglądało życie w Legionach">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_5BvCuW8oN9s.jpg" alt="Kowel 1915: tak wyglądało życie w Legionach" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kowel 1915: tak wyglądało życie w Legionach</h3>
+      <p class="desc">Kowel i Hulewicze na Wołyniu. Sztab, biuro werbunkowe, magazyn prowiantowy i portrety żołnierzy z 1915 roku.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/XrF5iqd8pTs" target="_blank" rel="noopener" data-cat="Inne" aria-label="Okopy na Wołyniu: błoto, deszcz i czekanie na rozkaz">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_XrF5iqd8pTs.jpg" alt="Okopy na Wołyniu: błoto, deszcz i czekanie na rozkaz" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Okopy na Wołyniu: błoto, deszcz i czekanie na rozkaz</h3>
+      <p class="desc">Legionowa piechota w okopach pod Maniewiczami. Ziemianki, kuchnia polowa, orkiestra i zniszczone wsie.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/VfE98fGmQKs" target="_blank" rel="noopener" data-cat="Inne" aria-label="Tabory, ułani i orkiestra: Legiony od kuchni">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_VfE98fGmQKs.jpg" alt="Tabory, ułani i orkiestra: Legiony od kuchni" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tabory, ułani i orkiestra: Legiony od kuchni</h3>
+      <p class="desc">Wozy z amunicją, patrol ułanów, artyleria na wzgórzach i orkiestra pułkowa. Życie Legionów poza linią ognia.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/_2YNhulHZMU" target="_blank" rel="noopener" data-cat="Inne" aria-label="Karasin 1916: ostatnia zima Legionów Polskich">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt__2YNhulHZMU.jpg" alt="Karasin 1916: ostatnia zima Legionów Polskich" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Karasin 1916: ostatnia zima Legionów Polskich</h3>
+      <p class="desc">Obóz pod Karasinem, kolędowanie i szkoła podoficerska. Rok później Piłsudski odmówił przysięgi i trafił do Magdeburga.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/Ms5rJuodi_g" target="_blank" rel="noopener" data-cat="Inne" aria-label="Okopy Świętej Trójcy: front nad Dniestrem w 1915 roku">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_Ms5rJuodi_g.jpg" alt="Okopy Świętej Trójcy: front nad Dniestrem w 1915 roku" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Okopy Świętej Trójcy: front nad Dniestrem w 1915 roku</h3>
+      <p class="desc">Wioska przy ujściu Zbrucza do Dniestru. W 1915 roku biegł tędy front, a żołnierze kopali okopy w skale i glinie.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/rGzMubL4e2k" target="_blank" rel="noopener" data-cat="Inne" aria-label="Artyleria Legionów: konie, błoto i salwy armatnie 🔥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_rGzMubL4e2k.jpg" alt="Artyleria Legionów: konie, błoto i salwy armatnie 🔥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Artyleria Legionów: konie, błoto i salwy armatnie 🔥</h3>
+      <p class="desc">Baterie artylerii Legionów Polskich na Wołyniu. Obsługa działa, maskowanie stanowisk i ogień wspierający piechotę.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/SjOX3dzNea4" target="_blank" rel="noopener" data-cat="Inne" aria-label="Karabin maszynowy zmienił tę wojnę. Oto dowody">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_SjOX3dzNea4.jpg" alt="Karabin maszynowy zmienił tę wojnę. Oto dowody" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Karabin maszynowy zmienił tę wojnę. Oto dowody</h3>
+      <p class="desc">Jeden karabin maszynowy dawał ogień jak pluton strzelców. Ćwiczenia, okopy i Legia Kobieca przy karabinach.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/rjq6Z85AlEs" target="_blank" rel="noopener" data-cat="Inne" aria-label="Jeńcy i lazaret: Czerwony Krzyż na froncie wschodnim">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_rjq6Z85AlEs.jpg" alt="Jeńcy i lazaret: Czerwony Krzyż na froncie wschodnim" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Jeńcy i lazaret: Czerwony Krzyż na froncie wschodnim</h3>
+      <p class="desc">Rosyjscy jeńcy, polskie sanitariuszki i szpitale wojskowe w Krakowie. Lazaret polowy pod Urzędowem w latach 1914–1918.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/7ZVf_q6xgd0" target="_blank" rel="noopener" data-cat="Inne" aria-label="Polegli na Wołyniu: cmentarze wojenne I wojny światowej">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_7ZVf_q6xgd0.jpg" alt="Polegli na Wołyniu: cmentarze wojenne I wojny światowej" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Polegli na Wołyniu: cmentarze wojenne I wojny światowej</h3>
+      <p class="desc">Cmentarze wojenne na Wołyniu. Polacy, Rosjanie, Austriacy i Niemcy leżą w jednej ziemi, obok siebie.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/lhmL50vxT-4" target="_blank" rel="noopener" data-cat="Inne" aria-label="Tak wojna zniszczyła Kalisz, Załoźce i Zawalów">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_lhmL50vxT-4.jpg" alt="Tak wojna zniszczyła Kalisz, Załoźce i Zawalów" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wojna zniszczyła Kalisz, Załoźce i Zawalów</h3>
+      <p class="desc">Kalisz spalony w 1914 roku. Ruiny zamków w Załoźcach i Zawalowie oraz pałac w Mizyńcu. Skala strat I wojny światowej.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/sHZint_BPlA" target="_blank" rel="noopener" data-cat="Inne" aria-label="Rok 1914: wojna wchodzi do Polski">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_sHZint_BPlA.jpg" alt="Rok 1914: wojna wchodzi do Polski" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Rok 1914: wojna wchodzi do Polski</h3>
+      <p class="desc">Sierpień 1914. Polacy w Belgii, spalony Kalisz, Pierwsza Kompania Kadrowa i pierwsze ofiary wojny.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/UOsl0tpQuNA" target="_blank" rel="noopener" data-cat="Inne" aria-label="Rok 1915: wielki odwrót i pociągi pancerne">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_UOsl0tpQuNA.jpg" alt="Rok 1915: wielki odwrót i pociągi pancerne" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Rok 1915: wielki odwrót i pociągi pancerne</h3>
+      <p class="desc">Front przesuwa się na wschód. Szpital w Wilnie, pociągi pancerne, walki pod Jabłonką i spalone wsie na Wołyniu.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/9JeTXabcSzs" target="_blank" rel="noopener" data-cat="Inne" aria-label="Bitwa na Wołyniu: Legiony pod Podczerewiczami">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_9JeTXabcSzs.jpg" alt="Bitwa na Wołyniu: Legiony pod Podczerewiczami" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Bitwa na Wołyniu: Legiony pod Podczerewiczami</h3>
+      <p class="desc">Jesień 1915. Sztab legionu w polu, atak na wieś i ciężkie straty. Piłsudski ocenia pozycje I Brygady.</p>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/5UsQQElsMxQ" target="_blank" rel="noopener" data-cat="Inne" aria-label="Armia Hallera: droga do niepodległości 1918">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_5UsQQElsMxQ.jpg" alt="Armia Hallera: droga do niepodległości 1918" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Armia Hallera: droga do niepodległości 1918</h3>
+      <p class="desc">Niebieska Armia we Francji, ochotnicy z USA i Kanady, III Korpus Polski w Mińsku i koniec wojny w 1918 roku.</p>
+      </div>
+    </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiktok" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Na TikToku</p>
+          <h2>Krótkie historie na TikToku</h2>
+          <p>Codzienne ciekawostki historyczne w krótkiej formie — zobacz najnowsze filmy z konta @slabypl.</p>
+        </div>
+        <div class="grid grid-4 tt-grid">
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717181030557486358?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717181030557486358.jpg" alt="Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717180595352145174?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717180595352145174.jpg" alt="Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717180402011491606?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717180402011491606.jpg" alt="Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717180204954815766?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717180204954815766.jpg" alt="Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717179946958933270?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717179946958933270.jpg" alt="Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717179458666450179?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717179458666450179.jpg" alt="Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7717178905613929750?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7717178905613929750.jpg" alt="Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7715377642651880737?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7715377642651880737.jpg" alt="Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7715377576872561953?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7715377576872561953.jpg" alt="Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7715377470828006695?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7715377470828006695.jpg" alt="Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7715377266171120935?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7715377266171120935.jpg" alt="Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱</h3></div>
+    </a>
+    <a class="card tt" href="https://www.tiktok.com/@slabypl/video/7715376711310806305?utm_campaign=tt4d_open_api&amp;utm_source=sbaw889mox59t5vwck" target="_blank" rel="noopener" aria-label="Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/tt_7715376711310806305.jpg" alt="Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂" width="300" height="400">
+        <span class="tag">TikTok</span>
+      </div>
+      <div class="meta"><h3>Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂</h3></div>
+    </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="inne">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Więcej historii</p>
+          <h2>Inne tematy historyczne</h2>
+          <p>Od starożytnego Egiptu po PRL: kolej, katastrofy, lotnictwo, miasta, podróże i wojny XX wieku. Filtruj według tematu.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filtruj według tematu">
+      <button class="chip active" type="button" data-cat="all">Wszystkie</button>
+      <button class="chip" type="button" data-cat="Wojna 1920">Wojna 1920 <span>2</span></button>
+      <button class="chip" type="button" data-cat="Powstanie Warszawskie 1944">Powstanie Warszawskie 1944 <span>3</span></button>
+      <button class="chip" type="button" data-cat="Archiwalne nagrania">Archiwalne nagrania <span>8</span></button>
+      <button class="chip" type="button" data-cat="Egipt i piramidy">Egipt i piramidy <span>2</span></button>
+      <button class="chip" type="button" data-cat="Kolej i technika">Kolej i technika <span>4</span></button>
+      <button class="chip" type="button" data-cat="Katastrofy historyczne">Katastrofy historyczne <span>3</span></button>
+      <button class="chip" type="button" data-cat="Nauka i wyprawy">Nauka i wyprawy <span>2</span></button>
+      <button class="chip" type="button" data-cat="Okręty i marynarka">Okręty i marynarka <span>3</span></button>
+      <button class="chip" type="button" data-cat="Lotnictwo i balony">Lotnictwo i balony <span>5</span></button>
+      <button class="chip" type="button" data-cat="Motoryzacja">Motoryzacja <span>4</span></button>
+      <button class="chip" type="button" data-cat="Tatry i Zakopane">Tatry i Zakopane <span>4</span></button>
+      <button class="chip" type="button" data-cat="Kawaleria">Kawaleria <span>5</span></button>
+      <button class="chip" type="button" data-cat="Podróże">Podróże <span>6</span></button>
+      <button class="chip" type="button" data-cat="Paryż">Paryż <span>5</span></button>
+      <button class="chip" type="button" data-cat="Gdańsk i Bałtyk">Gdańsk i Bałtyk <span>4</span></button>
+      <button class="chip" type="button" data-cat="Wawel i zamki">Wawel i zamki <span>4</span></button>
+      <button class="chip" type="button" data-cat="Lwów">Lwów <span>4</span></button>
+        </div>
+        <div class="grid grid-5" id="others">
+    <a class="card v" href="https://www.youtube.com/shorts/OdyxCLg06Pg" target="_blank" rel="noopener" data-cat="Wojna 1920" aria-label="Wojna polsko-bolszewicka (1919): żołnierze i jeńcy — Part 1! 🐎">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_OdyxCLg06Pg.jpg" alt="Wojna polsko-bolszewicka (1919): żołnierze i jeńcy — Part 1! 🐎" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wojna polsko-bolszewicka (1919): żołnierze i jeńcy — Part 1! 🐎</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/71n4Zo9iOCo" target="_blank" rel="noopener" data-cat="Wojna 1920" aria-label="Rok 1920: walka o niepodległość na zdjęciach — Part 2 (Finał)! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_71n4Zo9iOCo.jpg" alt="Rok 1920: walka o niepodległość na zdjęciach — Part 2 (Finał)! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Rok 1920: walka o niepodległość na zdjęciach — Part 2 (Finał)! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/8YZQkVjZmCE" target="_blank" rel="noopener" data-cat="Powstanie Warszawskie 1944" aria-label="Powstanie Warszawskie 1944: zdobyty czołg i barykady — Part 1! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_8YZQkVjZmCE.jpg" alt="Powstanie Warszawskie 1944: zdobyty czołg i barykady — Part 1! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Powstanie Warszawskie 1944: zdobyty czołg i barykady — Part 1! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/KaJtCx3bNSc" target="_blank" rel="noopener" data-cat="Powstanie Warszawskie 1944" aria-label="Zburzony most Kierbedzia i Warszawa po Powstaniu — Part 2! 🏚️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_KaJtCx3bNSc.jpg" alt="Zburzony most Kierbedzia i Warszawa po Powstaniu — Part 2! 🏚️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Zburzony most Kierbedzia i Warszawa po Powstaniu — Part 2! 🏚️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/iDmsT-N0WqY" target="_blank" rel="noopener" data-cat="Powstanie Warszawskie 1944" aria-label="Ruiny Poczty Głównej i pamięć o 1944 roku — Part 3 (Finał)! 🕯️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_iDmsT-N0WqY.jpg" alt="Ruiny Poczty Głównej i pamięć o 1944 roku — Part 3 (Finał)! 🕯️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Ruiny Poczty Głównej i pamięć o 1944 roku — Part 3 (Finał)! 🕯️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/vpIXb4og5HI" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Autentyczne nagranie z 1937 roku: katastrofa sterowca Hindenburg! 🔥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_vpIXb4og5HI.jpg" alt="Autentyczne nagranie z 1937 roku: katastrofa sterowca Hindenburg! 🔥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Autentyczne nagranie z 1937 roku: katastrofa sterowca Hindenburg! 🔥</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/g0t5S71n5ZY" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Most z 1940 roku zaczął falować jak guma i runął do wody! 🌉">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_g0t5S71n5ZY.jpg" alt="Most z 1940 roku zaczął falować jak guma i runął do wody! 🌉" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Most z 1940 roku zaczął falować jak guma i runął do wody! 🌉</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/sx_kiXI4egk" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="1 maja 1915: ostatnie nagranie pasażerów przed zatopieniem Lusitanii! 🚢">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_sx_kiXI4egk.jpg" alt="1 maja 1915: ostatnie nagranie pasażerów przed zatopieniem Lusitanii! 🚢" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>1 maja 1915: ostatnie nagranie pasażerów przed zatopieniem Lusitanii! 🚢</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/I7u77L8w9C4" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Tak wypływała Lusitania w swój ostatni rejs (1915) — Part 2! ⚓">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_I7u77L8w9C4.jpg" alt="Tak wypływała Lusitania w swój ostatni rejs (1915) — Part 2! ⚓" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wypływała Lusitania w swój ostatni rejs (1915) — Part 2! ⚓</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/eNtFTmjp5c4" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Niesamowite nagranie z 1906 roku: miasto na 4 dni przed zagładą! 🚋">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_eNtFTmjp5c4.jpg" alt="Niesamowite nagranie z 1906 roku: miasto na 4 dni przed zagładą! 🚋" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Niesamowite nagranie z 1906 roku: miasto na 4 dni przed zagładą! 🚋</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/37kVRLQjVyU" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Tak wyglądało San Francisco po trzęsieniu ziemi w 1906 roku! 💥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_37kVRLQjVyU.jpg" alt="Tak wyglądało San Francisco po trzęsieniu ziemi w 1906 roku! 💥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wyglądało San Francisco po trzęsieniu ziemi w 1906 roku! 💥</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/CyCr8_JX8l4" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Tak wyglądały pierwsze loty samolotem w historii! ✈️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_CyCr8_JX8l4.jpg" alt="Tak wyglądały pierwsze loty samolotem w historii! ✈️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wyglądały pierwsze loty samolotem w historii! ✈️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/fEQmBEZGRJo" target="_blank" rel="noopener" data-cat="Archiwalne nagrania" aria-label="Tajna bomba rakietowa z 1945 roku — zobacz jak działała! 🚀">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_fEQmBEZGRJo.jpg" alt="Tajna bomba rakietowa z 1945 roku — zobacz jak działała! 🚀" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tajna bomba rakietowa z 1945 roku — zobacz jak działała! 🚀</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/CpEkIQXYO1o" target="_blank" rel="noopener" data-cat="Egipt i piramidy" aria-label="Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_CpEkIQXYO1o.jpg" alt="Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kolosalny posąg Ramzesa II w Memfis (~1920) — Part 5! 🗿</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/9HKbmgoGAHA" target="_blank" rel="noopener" data-cat="Egipt i piramidy" aria-label="Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_9HKbmgoGAHA.jpg" alt="Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kanał Sueski 1944 i... polska piramida! — Part 6 (Finał) 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/scNxYC-xmsY" target="_blank" rel="noopener" data-cat="Kolej i technika" aria-label="Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_scNxYC-xmsY.jpg" alt="Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kolej na Wezuwiusz i początki torów (1871–1898) — Part 1! 🚂</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/AXZH8I_igmU" target="_blank" rel="noopener" data-cat="Kolej i technika" aria-label="Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_AXZH8I_igmU.jpg" alt="Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Dawne koleje podjazdowe i kopalnie (1898–1925) — Part 2! ⛏️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/ashYkptzD1s" target="_blank" rel="noopener" data-cat="Kolej i technika" aria-label="Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_ashYkptzD1s.jpg" alt="Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Przemysł i technika II RP na starych zdjęciach — Part 3! ⚙️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/sZCzwjGw_ZI" target="_blank" rel="noopener" data-cat="Kolej i technika" aria-label="Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_sZCzwjGw_ZI.jpg" alt="Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kolej linowa na Kasprowy Wierch (1936) — Part 4 (Finał)! 🏔️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/PvlMAduVcjE" target="_blank" rel="noopener" data-cat="Katastrofy historyczne" aria-label="Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_PvlMAduVcjE.jpg" alt="Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Zawalony most i wielkie pożary XIX wieku — Part 1! 🔥</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/8sroFxRUua4" target="_blank" rel="noopener" data-cat="Katastrofy historyczne" aria-label="Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_8sroFxRUua4.jpg" alt="Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Pożar Brześcia i wybuch w Cytadeli Warszawskiej 1923 — Part 2! 💥</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/3numpvfRFpI" target="_blank" rel="noopener" data-cat="Katastrofy historyczne" aria-label="Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_3numpvfRFpI.jpg" alt="Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wielka powódź w Wilnie (1931) na rzadkich zdjęciach — Part 3 (Finał)! 🌊</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/FfVQ29a4jPg" target="_blank" rel="noopener" data-cat="Nauka i wyprawy" aria-label="Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_FfVQ29a4jPg.jpg" alt="Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Najstarsze obserwatoria astronomiczne w Polsce (~1875) — Part 1! 🔭</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/Dj3x1s_4EJI" target="_blank" rel="noopener" data-cat="Nauka i wyprawy" aria-label="Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_Dj3x1s_4EJI.jpg" alt="Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Obserwatorium w Gdyni i dawni badacze XX wieku — Part 2 (Finał)! 🌍</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/GYE4JTh_NOQ" target="_blank" rel="noopener" data-cat="Okręty i marynarka" aria-label="Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_GYE4JTh_NOQ.jpg" alt="Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Pancerniki początku XX wieku i królewskie wizyty — Part 1! ⚓</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/nQcPDlZuUXg" target="_blank" rel="noopener" data-cat="Okręty i marynarka" aria-label="Niszczyciel SMS Velebit i bitwy na Adriatyku (1914–1918) — Part 2! 🚢">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_nQcPDlZuUXg.jpg" alt="Niszczyciel SMS Velebit i bitwy na Adriatyku (1914–1918) — Part 2! 🚢" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Niszczyciel SMS Velebit i bitwy na Adriatyku (1914–1918) — Part 2! 🚢</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/ea53_EIM6hc" target="_blank" rel="noopener" data-cat="Okręty i marynarka" aria-label="ORP Wilk, Gdynia i polska marynarka wojenna — Part 3 (Finał)! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_ea53_EIM6hc.jpg" alt="ORP Wilk, Gdynia i polska marynarka wojenna — Part 3 (Finał)! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>ORP Wilk, Gdynia i polska marynarka wojenna — Part 3 (Finał)! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/YlUb6CzXqnE" target="_blank" rel="noopener" data-cat="Lotnictwo i balony" aria-label="Balon nad Paryżem i początki lotnictwa (1901–1919) — Part 1! 🎈">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_YlUb6CzXqnE.jpg" alt="Balon nad Paryżem i początki lotnictwa (1901–1919) — Part 1! 🎈" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Balon nad Paryżem i początki lotnictwa (1901–1919) — Part 1! 🎈</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/_D58KhTyM6s" target="_blank" rel="noopener" data-cat="Lotnictwo i balony" aria-label="Rozbite dwupłatowce i pierwsze lotniska (1919) — Part 2! ✈️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt__D58KhTyM6s.jpg" alt="Rozbite dwupłatowce i pierwsze lotniska (1919) — Part 2! ✈️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Rozbite dwupłatowce i pierwsze lotniska (1919) — Part 2! ✈️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/8gNq7JCGcYc" target="_blank" rel="noopener" data-cat="Lotnictwo i balony" aria-label="Gigantyczne Zeppeliny i narodziny lotnictwa — Part 3! 🛩️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_8gNq7JCGcYc.jpg" alt="Gigantyczne Zeppeliny i narodziny lotnictwa — Part 3! 🛩️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Gigantyczne Zeppeliny i narodziny lotnictwa — Part 3! 🛩️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/s5h2RC-c20o" target="_blank" rel="noopener" data-cat="Lotnictwo i balony" aria-label="Polski triumf w Pucharze Gordona Bennetta (1934) — Part 4! 🏆">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_s5h2RC-c20o.jpg" alt="Polski triumf w Pucharze Gordona Bennetta (1934) — Part 4! 🏆" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Polski triumf w Pucharze Gordona Bennetta (1934) — Part 4! 🏆</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/kKCdkzJ8w0o" target="_blank" rel="noopener" data-cat="Lotnictwo i balony" aria-label="Wrzesień 1939: polskie samoloty na plaży Helu — Part 5 (Finał)! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_kKCdkzJ8w0o.jpg" alt="Wrzesień 1939: polskie samoloty na plaży Helu — Part 5 (Finał)! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wrzesień 1939: polskie samoloty na plaży Helu — Part 5 (Finał)! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/FG8bdpf06Zk" target="_blank" rel="noopener" data-cat="Motoryzacja" aria-label="Tak wyglądały pierwsze samochody i motocykle (1913–1930) — Part 1! 🚗">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_FG8bdpf06Zk.jpg" alt="Tak wyglądały pierwsze samochody i motocykle (1913–1930) — Part 1! 🚗" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wyglądały pierwsze samochody i motocykle (1913–1930) — Part 1! 🚗</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/HBiC_7VDOtE" target="_blank" rel="noopener" data-cat="Motoryzacja" aria-label="Złota era przedwojennej motoryzacji (1930–1937) — Part 2! 🏁">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_HBiC_7VDOtE.jpg" alt="Złota era przedwojennej motoryzacji (1930–1937) — Part 2! 🏁" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Złota era przedwojennej motoryzacji (1930–1937) — Part 2! 🏁</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/8bNwaAwVb7Q" target="_blank" rel="noopener" data-cat="Motoryzacja" aria-label="Dawne rajdy i limuzyny II RP na rzadkich zdjęciach — Part 3! 🛞">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_8bNwaAwVb7Q.jpg" alt="Dawne rajdy i limuzyny II RP na rzadkich zdjęciach — Part 3! 🛞" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Dawne rajdy i limuzyny II RP na rzadkich zdjęciach — Part 3! 🛞</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/4oCkodbF4eU" target="_blank" rel="noopener" data-cat="Motoryzacja" aria-label="Od wojny do klasyków PRL na archiwalnych fotografiach — Part 4 (Finał)! 🔧">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_4oCkodbF4eU.jpg" alt="Od wojny do klasyków PRL na archiwalnych fotografiach — Part 4 (Finał)! 🔧" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Od wojny do klasyków PRL na archiwalnych fotografiach — Part 4 (Finał)! 🔧</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/VWAD9_hGRIU" target="_blank" rel="noopener" data-cat="Tatry i Zakopane" aria-label="Tak wyglądały Tatry i Morskie Oko 100 lat temu (1873–1926) — Part 1! 🏔️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_VWAD9_hGRIU.jpg" alt="Tak wyglądały Tatry i Morskie Oko 100 lat temu (1873–1926) — Part 1! 🏔️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tak wyglądały Tatry i Morskie Oko 100 lat temu (1873–1926) — Part 1! 🏔️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/UfN2fNuh790" target="_blank" rel="noopener" data-cat="Tatry i Zakopane" aria-label="Początki narciarstwa w Zakopanem na zdjęciach (1927–1935) — Part 2! ⛷️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_UfN2fNuh790.jpg" alt="Początki narciarstwa w Zakopanem na zdjęciach (1927–1935) — Part 2! ⛷️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Początki narciarstwa w Zakopanem na zdjęciach (1927–1935) — Part 2! ⛷️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/vFJQWviBug8" target="_blank" rel="noopener" data-cat="Tatry i Zakopane" aria-label="Przedwojenne Zakopane i zawody narciarskie (1935–1939) — Part 3! ❄️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_vFJQWviBug8.jpg" alt="Przedwojenne Zakopane i zawody narciarskie (1935–1939) — Part 3! ❄️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Przedwojenne Zakopane i zawody narciarskie (1935–1939) — Part 3! ❄️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/l1eKYLg7LbM" target="_blank" rel="noopener" data-cat="Tatry i Zakopane" aria-label="Tatry w połowie XX wieku na unikalnych kliszach — Part 4 (Finał)! 🌲">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_l1eKYLg7LbM.jpg" alt="Tatry w połowie XX wieku na unikalnych kliszach — Part 4 (Finał)! 🌲" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Tatry w połowie XX wieku na unikalnych kliszach — Part 4 (Finał)! 🌲</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/WINVxxIGF-4" target="_blank" rel="noopener" data-cat="Kawaleria" aria-label="Polscy ułani i kawaleria na najstarszych zdjęciach (1913–1922) — Part 1! 🐎">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_WINVxxIGF-4.jpg" alt="Polscy ułani i kawaleria na najstarszych zdjęciach (1913–1922) — Part 1! 🐎" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Polscy ułani i kawaleria na najstarszych zdjęciach (1913–1922) — Part 1! 🐎</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/eIz5z5w7eN4" target="_blank" rel="noopener" data-cat="Kawaleria" aria-label="Wielkie manewry kawalerii II RP (1924–1933) — Part 2! ⚔️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_eIz5z5w7eN4.jpg" alt="Wielkie manewry kawalerii II RP (1924–1933) — Part 2! ⚔️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wielkie manewry kawalerii II RP (1924–1933) — Part 2! ⚔️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/FUJs_SAKgKU" target="_blank" rel="noopener" data-cat="Kawaleria" aria-label="Polskie czołgi i szwadrony przed 1939 rokiem — Part 3! 🛡️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_FUJs_SAKgKU.jpg" alt="Polskie czołgi i szwadrony przed 1939 rokiem — Part 3! 🛡️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Polskie czołgi i szwadrony przed 1939 rokiem — Part 3! 🛡️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/Ynkq5vZyDsw" target="_blank" rel="noopener" data-cat="Kawaleria" aria-label="Kawaleria i broń pancerna od 1939 roku — Part 4! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_Ynkq5vZyDsw.jpg" alt="Kawaleria i broń pancerna od 1939 roku — Part 4! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kawaleria i broń pancerna od 1939 roku — Part 4! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/c6sjonILFdI" target="_blank" rel="noopener" data-cat="Kawaleria" aria-label="Pamięć o polskich ułanach i rekonstrukcje — Part 5 (Finał)! 🎖️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_c6sjonILFdI.jpg" alt="Pamięć o polskich ułanach i rekonstrukcje — Part 5 (Finał)! 🎖️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Pamięć o polskich ułanach i rekonstrukcje — Part 5 (Finał)! 🎖️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/qdQGs4fRFfA" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Rzym w XIX wieku na najstarszych zdjęciach (1856–1870) — Part 1! 🏛️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_qdQGs4fRFfA.jpg" alt="Rzym w XIX wieku na najstarszych zdjęciach (1856–1870) — Part 1! 🏛️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Rzym w XIX wieku na najstarszych zdjęciach (1856–1870) — Part 1! 🏛️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/a0-nN6rPIZU" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Wenecja bez tłumów turystów w 1870 roku — Part 2! 🚤">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_a0-nN6rPIZU.jpg" alt="Wenecja bez tłumów turystów w 1870 roku — Part 2! 🚤" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wenecja bez tłumów turystów w 1870 roku — Part 2! 🚤</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/TUHKSRcLF50" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Koloseum i Forum Romanum ponad 140 lat temu — Part 3! 🏺">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_TUHKSRcLF50.jpg" alt="Koloseum i Forum Romanum ponad 140 lat temu — Part 3! 🏺" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Koloseum i Forum Romanum ponad 140 lat temu — Part 3! 🏺</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/pLBrt-dHtVU" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Podróże po Europie przełomu wieków (1885–1910) — Part 4! 🌍">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_pLBrt-dHtVU.jpg" alt="Podróże po Europie przełomu wieków (1885–1910) — Part 4! 🌍" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Podróże po Europie przełomu wieków (1885–1910) — Part 4! 🌍</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/c635ECJRHfg" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Dawna Jerozolima i Bliski Wschód (1910–1944) — Part 5! 🐪">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_c635ECJRHfg.jpg" alt="Dawna Jerozolima i Bliski Wschód (1910–1944) — Part 5! 🐪" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Dawna Jerozolima i Bliski Wschód (1910–1944) — Part 5! 🐪</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/nZMzGhJWbeU" target="_blank" rel="noopener" data-cat="Podróże" aria-label="Powojenne podróże na starych fotografiach — Part 6 (Finał)! 📸">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_nZMzGhJWbeU.jpg" alt="Powojenne podróże na starych fotografiach — Part 6 (Finał)! 📸" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Powojenne podróże na starych fotografiach — Part 6 (Finał)! 📸</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/C4jqsZhVC1c" target="_blank" rel="noopener" data-cat="Paryż" aria-label="Paryż zanim powstała Wieża Eiffla (1860–1885) — Part 1! 🇫🇷">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_C4jqsZhVC1c.jpg" alt="Paryż zanim powstała Wieża Eiffla (1860–1885) — Part 1! 🇫🇷" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Paryż zanim powstała Wieża Eiffla (1860–1885) — Part 1! 🇫🇷</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/zKohnHQsw-E" target="_blank" rel="noopener" data-cat="Paryż" aria-label="Paryż przełomu wieków i słynna Wieża Eiffla (1885–1900) — Part 2! 🗼">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_zKohnHQsw-E.jpg" alt="Paryż przełomu wieków i słynna Wieża Eiffla (1885–1900) — Part 2! 🗼" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Paryż przełomu wieków i słynna Wieża Eiffla (1885–1900) — Part 2! 🗼</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/843v3dbfLZ0" target="_blank" rel="noopener" data-cat="Paryż" aria-label="Złota epoka Belle Époque w Paryżu (1901–1915) — Part 3! 🎩">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_843v3dbfLZ0.jpg" alt="Złota epoka Belle Époque w Paryżu (1901–1915) — Part 3! 🎩" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Złota epoka Belle Époque w Paryżu (1901–1915) — Part 3! 🎩</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/QqfH88JNXeA" target="_blank" rel="noopener" data-cat="Paryż" aria-label="Paryż pod koniec I wojny światowej (1918) — Part 4! 🕊️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_QqfH88JNXeA.jpg" alt="Paryż pod koniec I wojny światowej (1918) — Part 4! 🕊️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Paryż pod koniec I wojny światowej (1918) — Part 4! 🕊️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/OY1QbnM0a1w" target="_blank" rel="noopener" data-cat="Paryż" aria-label="Międzywojenny Paryż na starych zdjęciach (1918–1939) — Part 5 (Finał)! ☕">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_OY1QbnM0a1w.jpg" alt="Międzywojenny Paryż na starych zdjęciach (1918–1939) — Part 5 (Finał)! ☕" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Międzywojenny Paryż na starych zdjęciach (1918–1939) — Part 5 (Finał)! ☕</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/UVy131cmH2I" target="_blank" rel="noopener" data-cat="Gdańsk i Bałtyk" aria-label="Stary Gdańsk i latarnie morskie (1866–1930) — Part 1! ⚓">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_UVy131cmH2I.jpg" alt="Stary Gdańsk i latarnie morskie (1866–1930) — Part 1! ⚓" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Stary Gdańsk i latarnie morskie (1866–1930) — Part 1! ⚓</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/F5Or-RbK0_E" target="_blank" rel="noopener" data-cat="Gdańsk i Bałtyk" aria-label="Wolne Miasto Gdańsk i port na rzadkich zdjęciach (1930–1939) — Part 2! 🚢">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_F5Or-RbK0_E.jpg" alt="Wolne Miasto Gdańsk i port na rzadkich zdjęciach (1930–1939) — Part 2! 🚢" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wolne Miasto Gdańsk i port na rzadkich zdjęciach (1930–1939) — Part 2! 🚢</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/ebJe7QDapvY" target="_blank" rel="noopener" data-cat="Gdańsk i Bałtyk" aria-label="Gdańsk we wrześniu 1939 roku na archiwalnych kliszach — Part 3! 💥">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_ebJe7QDapvY.jpg" alt="Gdańsk we wrześniu 1939 roku na archiwalnych kliszach — Part 3! 💥" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Gdańsk we wrześniu 1939 roku na archiwalnych kliszach — Part 3! 💥</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/xeJAob374Lw" target="_blank" rel="noopener" data-cat="Gdańsk i Bałtyk" aria-label="Powojenny Gdańsk i wybrzeże Bałtyku (1939–1963) — Part 4 (Finał)! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_xeJAob374Lw.jpg" alt="Powojenny Gdańsk i wybrzeże Bałtyku (1939–1963) — Part 4 (Finał)! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Powojenny Gdańsk i wybrzeże Bałtyku (1939–1963) — Part 4 (Finał)! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/zUiFbSj9YrM" target="_blank" rel="noopener" data-cat="Wawel i zamki" aria-label="Wawel pod zaborami na najstarszych zdjęciach (1859–1914) — Part 1! 🏰">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_zUiFbSj9YrM.jpg" alt="Wawel pod zaborami na najstarszych zdjęciach (1859–1914) — Part 1! 🏰" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wawel pod zaborami na najstarszych zdjęciach (1859–1914) — Part 1! 🏰</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/OlU_e1ZlcA4" target="_blank" rel="noopener" data-cat="Wawel i zamki" aria-label="Wielka renowacja Wawelu w II RP (1914–1932) — Part 2! 👑">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_OlU_e1ZlcA4.jpg" alt="Wielka renowacja Wawelu w II RP (1914–1932) — Part 2! 👑" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wielka renowacja Wawelu w II RP (1914–1932) — Part 2! 👑</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/1kO7Lj92y-I" target="_blank" rel="noopener" data-cat="Wawel i zamki" aria-label="Kraków i Zamek Królewski tuż przed wojną (1935–1939) — Part 3! 🦅">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_1kO7Lj92y-I.jpg" alt="Kraków i Zamek Królewski tuż przed wojną (1935–1939) — Part 3! 🦅" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Kraków i Zamek Królewski tuż przed wojną (1935–1939) — Part 3! 🦅</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/UKwz8VU-ykI" target="_blank" rel="noopener" data-cat="Wawel i zamki" aria-label="Wawel w czasie wojny i po 1945 roku — Part 4 (Finał)! 🇵🇱">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_UKwz8VU-ykI.jpg" alt="Wawel w czasie wojny i po 1945 roku — Part 4 (Finał)! 🇵🇱" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wawel w czasie wojny i po 1945 roku — Part 4 (Finał)! 🇵🇱</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/FQ58hyyZTJk" target="_blank" rel="noopener" data-cat="Lwów" aria-label="Lwów na najstarszych zdjęciach z XIX wieku (1860–1894) — Part 1! 🦁">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_FQ58hyyZTJk.jpg" alt="Lwów na najstarszych zdjęciach z XIX wieku (1860–1894) — Part 1! 🦁" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Lwów na najstarszych zdjęciach z XIX wieku (1860–1894) — Part 1! 🦁</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/S27pKLFxs7s" target="_blank" rel="noopener" data-cat="Lwów" aria-label="Wystawa Krajowa i rozwój Lwowa (1894–1903) — Part 2! 🏛️">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_S27pKLFxs7s.jpg" alt="Wystawa Krajowa i rozwój Lwowa (1894–1903) — Part 2! 🏛️" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Wystawa Krajowa i rozwój Lwowa (1894–1903) — Part 2! 🏛️</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/qsWmsk3I-Y4" target="_blank" rel="noopener" data-cat="Lwów" aria-label="Lwów na początku XX wieku i w II RP (1904–1927) — Part 3! 🚋">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_qsWmsk3I-Y4.jpg" alt="Lwów na początku XX wieku i w II RP (1904–1927) — Part 3! 🚋" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Lwów na początku XX wieku i w II RP (1904–1927) — Part 3! 🚋</h3>
+      </div>
+    </a>
+    <a class="card v" href="https://www.youtube.com/shorts/hAX6qYSik6A" target="_blank" rel="noopener" data-cat="Lwów" aria-label="Przedwojenny Lwów na archiwalnych kliszach (1930–1939) — Part 4 (Finał)! 📸">
+      <div class="thumb">
+        <img loading="lazy" src="thumbs/yt_hAX6qYSik6A.jpg" alt="Przedwojenny Lwów na archiwalnych kliszach (1930–1939) — Part 4 (Finał)! 📸" width="1080" height="1920">
+        <span class="tag">YouTube</span>
+      </div>
+      <div class="meta">
+        <h3>Przedwojenny Lwów na archiwalnych kliszach (1930–1939) — Part 4 (Finał)! 📸</h3>
+      </div>
+    </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="o-kanale" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">O kanale i aplikacji</p>
+          <h2>O slabypl</h2>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p><strong>slabypl</strong> to niezależny kanał historyczny. Publikujemy krótkie filmy (Shorty na YouTube i filmy na TikToku) o wydarzeniach, miejscach i ludziach, którzy zmienili historię. Najwięcej uwagi poświęcamy I wojnie światowej i jej skutkom dla Polski oraz Europy Środkowej.</p>
+            <p>Wszystkie zdjęcia i nagrania pochodzą z domeny publicznej (Polona — Biblioteka Narodowa, Wikimedia Commons). Muzyka to utwory na licencji CC BY lub bez roszczeń. Filmy mają polskiego lektora i polskie napisy.</p>
+            <p class="note"><strong>About the slabypl app:</strong> slabypl is a personal creator tool operated by the owner of the slabypl channels. It manages and publishes short videos to the owner's official TikTok (@slabypl) and YouTube (@plslabypl) accounts through their official APIs. It is not a public service.</p>
+          </div>
+          <aside class="facts">
+            <h3>Kanały i źródła</h3>
+            <dl>
+              <dt>YouTube</dt><dd><a href="https://www.youtube.com/@plslabypl" target="_blank" rel="noopener">youtube.com/@plslabypl</a></dd>
+              <dt>TikTok</dt><dd><a href="https://www.tiktok.com/@slabypl" target="_blank" rel="noopener">tiktok.com/@slabypl</a></dd>
+              <dt>Zdjęcia</dt><dd>Polona — Biblioteka Narodowa (domena publiczna)</dd>
+              <dt>Nagrania</dt><dd>Wikimedia Commons (domena publiczna / CC0)</dd>
+              <dt>Muzyka</dt><dd>CC BY 4.0 (Scott Buckley, Florews, Nextune)</dd>
+              <dt>Kontakt</dt><dd><a href="https://www.youtube.com/@plslabypl" target="_blank" rel="noopener">youtube.com/@plslabypl</a></dd>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 slabypl — historia opowiedziana w minutę.</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@plslabypl" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@slabypl" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://slabypl.github.io/slabypl-legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://slabypl.github.io/slabypl-legal/terms.html" target="_blank" rel="noopener">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.chip');
+      var cards = document.querySelectorAll('#others .card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          var cat = chip.getAttribute('data-cat');
+          cards.forEach(function (card) {
+            card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
